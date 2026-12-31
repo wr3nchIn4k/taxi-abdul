@@ -22,10 +22,12 @@ h3 { font: 700 20px/1.25 var(--text); }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 2px solid transparent; border-radius: 10px; font-weight: 650; text-decoration: none; white-space: nowrap; transition: transform var(--normal) var(--out), background-color var(--quick), color var(--quick); }
 .btn:active { transform: scale(.96); transition-duration: .08s; }
 .btn-light { background: #fff; color: var(--brand); }
+.btn-red { background: var(--brand); color: #fff; }
 .btn-ghost { border-color: rgb(255 255 255 / .55); background: none; color: #fff; }
 .btn-line { border-color: var(--ink); background: none; }
 @media (hover: hover) {
   .btn-light:hover { background: var(--ink); color: #fff; }
+  .btn-red:hover { background: var(--ink); }
   .btn-ghost:hover { background: #fff; color: var(--brand); }
   .btn-line:hover { background: var(--ink); color: #fff; }
 }

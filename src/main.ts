@@ -9,11 +9,12 @@ import { initVan } from './motion/van';
 import { initRoads } from './motion/road';
 import { initStatement, initMeter } from './motion/reveal';
 import { initCard } from './motion/card';
-import { initCar, initRail } from './motion/panels';
+import { initReviews } from './motion/reviews';
+import { initMenu } from './motion/menu';
 import { initTrip } from './trip';
 
 // Cada módulo va por libre: si uno peta, los demás siguen y la web se lee igual.
-for (const init of [initWord, initVan, initRoads, initStatement, initMeter, initCard, initCar, initRail, initTrip]) {
+for (const init of [initMenu, initWord, initVan, initRoads, initStatement, initMeter, initCard, initReviews, initTrip]) {
   try {
     init();
   } catch (e) {

@@ -3,3 +3,5 @@ dist
 .DS_Store
 *.local
 demo
+modelo3d/*.glb
+__pycache__

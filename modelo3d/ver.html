@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Visor de trabajo</title><style>body{margin:0;background:#dc1420}canvas{display:block}</style>
+<script type="module">
+// Visor de trabajo: /modelo3d/ver.html?glb=/ruta.glb&cam=x,y,z&at=x,y,z&fov=30&abre=1
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { buildMaterials, studio, GLASS } from '../src/van3d/materials.ts';
+const q = new URLSearchParams(location.search), v = (k, d) => (q.get(k) ?? d).split(',').map(Number);
+const r = new T.WebGLRenderer({ antialias: true, alpha: true }); r.setSize(innerWidth, innerHeight); document.body.append(r.domElement);
+r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = +(q.get('exp') ?? 1);
+const s = new T.Scene(), c = new T.PerspectiveCamera(+(q.get('fov') ?? 30), innerWidth / innerHeight, .02, 100);
+s.environment = studio(r);
+const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(q.get('glb') ?? '/modelo3d/v.glb');
+const m = buildMaterials(), faltan = new Set();
+g.scene.traverse((o) => { if (o.isMesh) { const n = o.material.name; if (!m.has(n)) faltan.add(n); o.material = m.get(n) ?? o.material; if (GLASS.has(n)) o.renderOrder = 2; } });
+if (faltan.size) console.warn('sin material:', [...faltan]);
+const w = g.scene.getObjectByName('rueda');
+if (w) { w.removeFromParent(); for (const x of [-1.6365, 1.6365]) for (const z of [1, -1]) { const k = w.clone(); k.position.set(x, .358, z * .855); if (z < 0) k.rotation.y = Math.PI; g.scene.add(k); } }
+const as = g.scene.getObjectByName('asiento');
+if (as) { as.removeFromParent(); for (const [x, z] of [[2.02, .47], [2.02, -.47], ...[3.10, 4.06].flatMap((x) => [.55, 0, -.55].map((z) => [x, z]))]) { const k = as.clone(); k.position.set(x - 2.5915, .4, z); g.scene.add(k); } }
+if (q.get('abre')) { for (const [n, z] of [['corredera_i', 1], ['corredera_d', -1]]) g.scene.getObjectByName(n)?.position.add(new T.Vector3(1.0, 0, z * .1)); }
+s.add(g.scene); window.escena = s;
+const shot = (cam, at, fov) => { c.position.set(...cam); c.fov = fov; c.updateProjectionMatrix(); c.lookAt(...at); r.render(s, c); };
+window.shot = shot; shot(v('cam', '-5.2,1.7,5.6'), v('at', '0,.9,0'), c.fov); document.title = 'listo';
+</script>

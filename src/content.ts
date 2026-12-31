@@ -9,6 +9,8 @@ export interface Review {
   author: string;
   /** De dónde sale: "Google", "En persona, con permiso"... */
   source: string;
+  /** De 1 a 5, solo si el cliente la puso */
+  stars?: number;
 }
 
 export interface Figure {
@@ -17,11 +19,14 @@ export interface Figure {
 }
 
 export interface Hotspot {
-  /** Posición sobre la foto trasera, en % */
-  x: number;
-  y: number;
+  /** Punto sobre el modelo 3D, en metros: x (morro negativo), y alto, z ancho (lado del conductor positivo) */
+  at: [number, number, number];
+  /** Hacia dónde mira esa parte de la carrocería. El punto se oculta si queda de espaldas */
+  out: [number, number, number];
   title: string;
   text: string;
+  /** Qué hace además de enseñar el texto */
+  action?: 'puertas' | 'maletero';
 }
 
 export interface Content {
@@ -40,6 +45,8 @@ export interface Content {
   figures: Figure[];
   hotspots: Hotspot[];
   reviews: Review[];
+  /** Enlace para dejar reseña en Google. null = el botón abre un correo a Abdul */
+  reviewUrl: string | null;
 }
 
 export const content: Content = {
@@ -60,12 +67,13 @@ export const content: Content = {
     { value: null, label: 'Plazas para pasajeros' },
   ],
   hotspots: [
-    { x: 20.6, y: 63, title: 'Taxi número 4', text: 'Busca la franja de la puerta con el 4. Ese es Abdul.' },
-    { x: 25, y: 43, title: 'Puerta corredera', text: 'Se abre hacia atrás, así que se sube cómodo aunque haya un coche pegado al lado.' },
-    { x: 62, y: 22, title: 'Lunas oscuras', text: 'Los cristales de atrás van tintados. En agosto se agradece.' },
-    { x: 91, y: 62, title: 'Portón trasero', text: 'Por aquí entran las maletas.' },
+    { at: [-0.68, 0.70, 0.99], out: [0, 0, 1], title: 'Taxi número 4', text: 'Busca la franja de la puerta con el 4. Ese es Abdul.' },
+    { at: [0.62, 0.62, 0.99], out: [0, 0, 1], title: 'Puerta corredera', text: 'Se abre hacia atrás, así que se sube cómodo aunque haya un coche pegado al lado.', action: 'puertas' },
+    { at: [1.55, 1.42, 0.93], out: [0, 0, 1], title: 'Lunas oscuras', text: 'Los cristales de atrás van tintados. En agosto se agradece.' },
+    { at: [2.62, 0.72, 0], out: [1, 0, 0], title: 'Portón trasero', text: 'Por aquí entran las maletas.', action: 'maletero' },
   ],
   reviews: [],
+  reviewUrl: null,
 };
 
 /** Lista legible de lo que falta. La usan la compilación y la documentación. */

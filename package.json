@@ -13,12 +13,16 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/three": "^0.188.0",
+    "qrcode": "^1.5.4",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
   },
   "dependencies": {
     "@fontsource-variable/anybody": "^6.0.2",
     "@fontsource-variable/doto": "^6.0.1",
-    "@fontsource-variable/figtree": "^6.0.1"
+    "@fontsource-variable/figtree": "^6.0.1",
+    "three": "^0.187.0"
   }
 }

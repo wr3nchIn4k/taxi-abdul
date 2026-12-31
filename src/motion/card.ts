@@ -22,6 +22,7 @@ export function initCard(): void {
     if (e.pointerType !== 'mouse') return;
     const r = card.parentElement!.getBoundingClientRect();
     card.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width) - 0.5) * 22}deg`);
+    card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
     card.style.setProperty('--rx', `${(((e.clientY - r.top) / r.height) - 0.5) * -16}deg`);
   });
   scene.addEventListener('pointerleave', () => {
