@@ -150,7 +150,7 @@ El hueco `.frame` del CSS decide dónde y a qué tamaño sale. Los puntos rojos 
 
 ### Blender
 
-El modelo editable está en el ordenador de S4M, en `ABDUL WEB TAXI\\modelo\\furgoneta-abdul.blend`. **Los cambios hechos en Blender no llegan solos a la web:** o se repiten en `modelo3d/`, o se exporta a GLB conservando los nombres de nodos y materiales. Si cambia el exterior, hay que renderizar de nuevo `furgo.webp` y `furgo-s.webp`.
+El modelo editable está en el ordenador de S4M, en `ABDUL WEB TAXI\modelo\furgoneta-abdul.blend`. **Los cambios hechos en Blender no llegan solos a la web:** o se repiten en `modelo3d/`, o se exporta a GLB conservando los nombres de nodos y materiales. Si cambia el exterior, hay que renderizar de nuevo `furgo.webp` y `furgo-s.webp`.
 
 ### Foto de Abdul
 
