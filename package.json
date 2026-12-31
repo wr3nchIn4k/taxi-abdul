@@ -9,7 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "build:publicar": "tsc --noEmit && vite build --mode publicar",
     "preview": "vite preview",
-    "demo": "npm run build && node scripts/demo.mjs"
+    "demo": "tsc --noEmit && vite build --mode demo && node scripts/demo.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

@@ -460,7 +460,7 @@ export class Viewer {
     // Por fuera el encuadre es el hueco `.frame`; por dentro, el lienzo entero.
     const aspect = w / h;
     const wide = aspect > 1 ? Math.min(Math.tan(41 * rad), Math.tan(33 * rad) * aspect) : Math.tan(37 * rad) * aspect;
-    const box = { x: mix(bx, 0), y: mix(by, 0), w: mix(bw, w), h: mix(bh, h) };
+    const box = { x: mix(bx, 0), y: mix(by, 0), w: mix(bw, w), h: mix(bh, aspect < 1 ? h * 0.74 : h) }; // en vertical se centra por encima de los botones
     const tanH = mix(TAN_H, wide);
     this.camera.aspect = box.w / box.h;
     this.camera.fov = (2 * Math.atan(tanH / this.camera.aspect)) / rad;

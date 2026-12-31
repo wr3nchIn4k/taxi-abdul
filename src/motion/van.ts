@@ -19,6 +19,7 @@ function ready(): Promise<Viewer | null> {
       return v;
     })
     .catch((e: unknown) => {
+      $('#claxon').textContent = 'Tócala y pita.';
       console.warn('Sin visor 3D, se queda la imagen fija.', e);
       return null;
     });
