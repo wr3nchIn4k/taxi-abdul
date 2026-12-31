@@ -1,0 +1,24 @@
+{
+  "name": "taxi-abdul",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "build:publicar": "tsc --noEmit && vite build --mode publicar",
+    "preview": "vite preview",
+    "demo": "npm run build && node scripts/demo.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/anybody": "^6.0.2",
+    "@fontsource-variable/doto": "^6.0.1",
+    "@fontsource-variable/figtree": "^6.0.1"
+  }
+}
