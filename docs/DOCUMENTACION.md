@@ -187,6 +187,16 @@ Hace falta Node 22 o superior.
 
 Las rutas son relativas, así que funciona en la raíz o en una subcarpeta. Activa HTTPS. Los archivos de `assets/` llevan hash y admiten caché de un año. `index.html` no debe quedarse en caché.
 
+### Dónde publicarla
+
+**Cloudflare Pages, no GitHub Pages.** Con una cuenta gratuita, GitHub Pages exige que el repositorio sea público y sus condiciones no permiten alojar la web de un negocio. Además, en modo "Deploy from a branch" publicaría el código sin compilar, y la página saldría rota. Cloudflare Pages acepta repositorios privados y compila solo.
+
+1. En Cloudflare: Workers & Pages, Create application, Continue to Pages, Import an existing Git repository.
+2. Da acceso solo a este repositorio y elige la rama `main`.
+3. Comando: `npm run build` para enseñarla con huecos (lleva `noindex`), `npm run build:publicar` para la definitiva. Carpeta de salida: `dist`.
+
+La versión de Node sale de `.node-version`. Cada subida a `main` vuelve a publicar la web.
+
 ### Antes de abrirla al público
 
 - [ ] Abdul ha revisado los textos y autoriza su foto, teléfono y correo
